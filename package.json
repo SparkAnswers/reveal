@@ -78,6 +78,7 @@
   },
   "packageManager": "npm@10.9.9",
   "overrides": {
-    "basic-ftp": "^6.2.2"
+    "basic-ftp": "^6.2.2",
+    "parse5": "^8.1.1"
   }
 }
