@@ -29,40 +29,21 @@ docker compose up
 # Demos:     /d/reveal-demo, /d/reveal-motorcycle, /d/reveal-memory, /d/reveal-ghost
 ```
 
-## Installation (existing Grafana)
+## Installation
 
-Reveal is not yet signed by Grafana Labs, so Grafana has to be told to allow it.
+Reveal is signed and listed in the [Grafana plugin catalog](https://grafana.com/grafana/plugins/sparkanswers-reveal-panel/), so it installs like any other plugin:
 
-1. Download `sparkanswers-reveal-panel-<version>.zip` from the
-   [releases page](https://github.com/SparkAnswers/reveal/releases) (or build one with `make package`).
-2. Unzip it into your Grafana plugins directory so you end up with
-   `<plugins dir>/sparkanswers-reveal-panel/plugin.json`. The default directory is
-   `/var/lib/grafana/plugins`.
-3. Allow the unsigned plugin, either in `grafana.ini`:
+- **In Grafana:** go to **Administration > Plugins and data > Plugins**, search for "Reveal" and click **Install**.
+- **Grafana CLI:** run `grafana cli plugins install sparkanswers-reveal-panel`, then restart Grafana.
+- **Docker:**
 
-   ```ini
-   [plugins]
-   allow_loading_unsigned_plugins = sparkanswers-reveal-panel
-   ```
+  ```bash
+  docker run -d -p 3000:3000 \
+    -e GF_PLUGINS_PREINSTALL=sparkanswers-reveal-panel \
+    grafana/grafana:13.3.0
+  ```
 
-   or with an environment variable (Docker, Kubernetes):
-
-   ```bash
-   GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=sparkanswers-reveal-panel
-   ```
-
-4. Restart Grafana. "Reveal" appears in the visualization picker.
-
-**Docker one-liner** against the official image, installing straight from a release zip:
-
-```bash
-docker run -d -p 3000:3000 \
-  -e GF_INSTALL_PLUGINS="https://github.com/SparkAnswers/reveal/releases/download/v1.0.1/sparkanswers-reveal-panel-1.0.1.zip;sparkanswers-reveal-panel" \
-  -e GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=sparkanswers-reveal-panel \
-  grafana/grafana:13.3.0
-```
-
-Grafana Cloud does not accept unsigned plugins; that needs the catalog listing, which is in progress.
+"Reveal" then appears in the visualization picker. To run an unreleased or modified build instead, see [Installing a development or custom build](#installing-a-development-or-custom-build).
 
 ## Configuration
 
@@ -141,3 +122,37 @@ make package     # ./sparkanswers-reveal-panel-<version>.zip
 ```
 
 Requires Docker Engine with Compose v2 and BuildKit (`docker.io docker-compose-v2 docker-buildx` on Ubuntu).
+
+## Installing a development or custom build
+
+For normal use, install from the catalog as described under [Installation](#installation). A zip you build yourself is not signed by Grafana Labs, so Grafana has to be told to allow it.
+
+1. Build `sparkanswers-reveal-panel-<version>.zip` with `make package`.
+2. Unzip it into your Grafana plugins directory so you end up with
+   `<plugins dir>/sparkanswers-reveal-panel/plugin.json`. The default directory is
+   `/var/lib/grafana/plugins`.
+3. Allow the unsigned plugin, either in `grafana.ini`:
+
+   ```ini
+   [plugins]
+   allow_loading_unsigned_plugins = sparkanswers-reveal-panel
+   ```
+
+   or with an environment variable (Docker, Kubernetes):
+
+   ```bash
+   GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=sparkanswers-reveal-panel
+   ```
+
+4. Restart Grafana. "Reveal" appears in the visualization picker.
+
+**Docker one-liner** against the official image, installing straight from a zip you host:
+
+```bash
+docker run -d -p 3000:3000 \
+  -e GF_PLUGINS_PREINSTALL="sparkanswers-reveal-panel@@https://example.com/sparkanswers-reveal-panel-<version>.zip" \
+  -e GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=sparkanswers-reveal-panel \
+  grafana/grafana:13.3.0
+```
+
+Grafana Cloud does not accept unsigned plugins; use the catalog version there.

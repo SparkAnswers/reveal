@@ -3,6 +3,12 @@
 All notable changes to the Reveal panel plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 1.0.2 (2027-01-01)
+
+### Changed
+
+- The plugin is now signed, and the README no longer describes installing it unsigned.
+
 ## 1.0.1 (2026-11-10)
 
 ### Fixed

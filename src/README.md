@@ -41,13 +41,6 @@ and every refresh sees the same state.
 dashboard JSON (image + dates + mode) -> timer -> progress -> easing -> reveal mode -> <img>
 ```
 
-## Installation
-
-Reveal is unsigned until it is listed in the Grafana catalog, so allow it explicitly:
-unzip the release into `<plugins dir>/sparkanswers-reveal-panel`, set
-`GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=sparkanswers-reveal-panel` (or the
-`allow_loading_unsigned_plugins` setting in `grafana.ini`), and restart Grafana.
-
 ## Requirements
 
 - Grafana **>= 12.3.0**
@@ -71,6 +64,14 @@ unzip the release into `<plugins dir>/sparkanswers-reveal-panel`, set
   JSON, so anyone with dashboard read access can extract it early.
 - Removing the image and saving the dashboard drops it from the current version; Grafana's
   dashboard version history keeps older copies until trimmed.
+
+## Development builds
+
+Install Reveal from the Grafana plugin catalog for normal use. To try an unreleased build
+from source, see the
+[development build instructions](https://github.com/SparkAnswers/reveal#installing-a-development-or-custom-build)
+in the repository; a locally built copy is unsigned, so Grafana only loads it when
+`GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=sparkanswers-reveal-panel` is set.
 
 ## Feedback and contributions
 
